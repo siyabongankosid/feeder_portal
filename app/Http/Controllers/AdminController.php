@@ -19,31 +19,29 @@ class AdminController extends Controller
 
     function addSettings(Request $request){
         $request->validate([
-            'scheduled_time',
-            'schedule_threshold' => 'numeric|min:0|max:100',
+            'scheduled_time' => 'nullable',
+            'schedule_threshold' => 'nullable|numeric|min:0|max:100',
             'schedule_enabled' => 'boolean',
             'auto_enabled' => 'boolean',
-            'low_level_threshold' => 'numeric|min:0|max:100',
+            'low_level_threshold' => 'nullable|numeric|min:0|max:100',
         ]);
+        $settings = new Setting();
         if($request->schedule_enabled){
-            $settings = new Setting();
             $settings->scheduled_time = $request->scheduled_time;
             $settings->low_level_threshold = $request->schedule_threshold;
             $settings->schedule_enabled = true;
             $settings->auto_refill_enabled = false;
-            if($settings->save()){
-                return redirect()->route('settings')->with('success', 'Scheduled settings saved successfully');
-            }
-                return redirect()->route('settings')->with('error', 'Failed to save scheduled settings');
+            $message = 'Schedule settings saved successfully';
         }else{
-            $settings = new Setting();
             $settings->low_level_threshold = $request->low_level_threshold;
             $settings->schedule_enabled = false;
             $settings->auto_refill_enabled = true;
-            if($settings->save()){
-                return redirect()->route('settings')->with('success', 'Auto-refill settings saved successfully');
-            }
-                return redirect()->route('settings')->with('error', 'Failed to save auto-refill settings');    
+            $message = 'Auto-refill settings saved successfully';   
+        }
+        if($settings->save()) {
+            return redirect()->route('settings')->with('success', $message);
+        } else {
+            return redirect()->route('settings')->with('error', 'Failed to save settings');
         }
     }
 
