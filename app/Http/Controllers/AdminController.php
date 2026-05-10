@@ -14,36 +14,48 @@ class AdminController extends Controller
 
     //settings
     public function settings(){
-        return view('admin.settings');
+        $setting = Setting::first();
+        $activeTab = 'schedule';
+        if($setting && $setting->auto_refill_enabled){
+            $activeTab = 'auto';
+        }
+        return view('admin.settings', compact('setting', 'activeTab'));
     }
 
-    function addSettings(Request $request){
-        $request->validate([
-            'scheduled_time' => 'nullable',
-            'schedule_threshold' => 'nullable|numeric|min:0|max:100',
-            'schedule_enabled' => 'boolean',
-            'auto_enabled' => 'boolean',
-            'low_level_threshold' => 'nullable|numeric|min:0|max:100',
-        ]);
-        $settings = new Setting();
-        if($request->schedule_enabled){
-            $settings->scheduled_time = $request->scheduled_time;
-            $settings->low_level_threshold = $request->schedule_threshold;
-            $settings->schedule_enabled = true;
-            $settings->auto_refill_enabled = false;
-            $message = 'Schedule settings saved successfully';
-        }else{
-            $settings->low_level_threshold = $request->low_level_threshold;
-            $settings->schedule_enabled = false;
-            $settings->auto_refill_enabled = true;
-            $message = 'Auto-refill settings saved successfully';   
-        }
-        if($settings->save()) {
-            return redirect()->route('settings')->with('success', $message);
-        } else {
-            return redirect()->route('settings')->with('error', 'Failed to save settings');
-        }
+    function addSettings(Request $request)
+{
+    $request->validate([
+        'scheduled_time'      => 'nullable',
+        'schedule_threshold'  => 'nullable|numeric|min:0|max:100',
+        'schedule_enabled'    => 'boolean',
+        'auto_enabled'        => 'boolean',
+        'low_level_threshold' => 'nullable|numeric|min:0|max:100',
+    ]);
+
+    if ($request->schedule_enabled) {
+        $data = [
+            'scheduled_time'      => $request->scheduled_time,
+            'low_level_threshold' => $request->schedule_threshold,
+            'schedule_enabled'    => true,
+            'auto_refill_enabled' => false,
+        ];
+        $message = 'Schedule settings saved successfully';
+    } else {
+        $data = [
+            'low_level_threshold' => $request->low_level_threshold,
+            'schedule_enabled'    => false,
+            'auto_refill_enabled' => true,
+            'scheduled_time'      => null,
+            'schedule_threshold'  => null,
+        ];
+        $message = 'Auto-refill settings saved successfully';
     }
+
+    // Updates the existing row if it exists, otherwise creates it
+    Setting::updateOrCreate(['id' => 1], $data);
+
+    return redirect()->route('settings')->with('success', $message);
+}
 
     function updateSettings(Request $request){
         $request->validate([

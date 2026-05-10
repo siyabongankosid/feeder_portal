@@ -14,7 +14,7 @@ return new class extends Migration
         
         Schema::create('settings', function (Blueprint $table) {
             $table->id();
-            $table->time('scheduled_time')->default('08:00:00'); // Time for scheduled feed
+            $table->time('scheduled_time')->default('08:00:00')->nullable();// Time for scheduled feed
             $table->float('low_level_threshold')->default(10.0); // % level to trigger auto-refill
             $table->boolean('schedule_enabled')->default(true);
             $table->boolean('auto_refill_enabled')->default(false);
