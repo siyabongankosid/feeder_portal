@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('index');
-})->name('login');//login page
+})->name('index');//login page
 
 Route::get('/signup', function() {
     return view('signup');
@@ -21,6 +21,7 @@ Route::middleware('auth')->group(function(){
     Route::get('/dashboard', [AdminController::class, 'index'])->name('dashboard');
     Route::get('/settings', [AdminController::class, 'settings'])->name('settings');
     Route::post('/settings', [AdminController::class, 'addSettings'])->name('addSettings');
+    Route::get('/history', [AdminController::class, 'history'])->name('history');
 });
 
 //logout route

@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\FeedingLog;
+use App\Models\SensorReading;
 use App\Models\Setting;
 use Illuminate\Http\Request;
 
@@ -9,7 +11,44 @@ class AdminController extends Controller
 {
     //dashboard
     public function index(){
-        return view('admin.dashboard');
+        $latestLog = SensorReading::latest()->first();
+        $feedingLogs = SensorReading::latest()->take(10)->get();
+        $lastDispensed = FeedingLog::whereIn('trigger_type', ['SCHEDULED', 'AUTO_REFILL'])->latest()->first();
+
+        //--analytics--------
+        //feed per day gor last 7 days
+        $feedsPerDay = FeedingLog::whereIn('trigger_type', ['SCHEDULED', 'AUTO_REFILL'])
+        ->where('created_at', '>=', now()->subDays(7))
+        ->selectRaw('DATE(created_at) as date, COUNT(*) as count')
+        ->groupBy('date')
+        ->orderBy('date')
+        ->get();
+
+        //yesterday's feed count
+        $yesterdayCount = FeedingLog::whereIn('trigger_type', ['SCHEDULED', 'AUTO_REFILL'])
+        ->whereDate('created_at', now()->subDay())
+        ->count();
+
+        //today's feed count
+        $todayCount = FeedingLog::whereIn('trigger_type', ['SCHEDULED', 'AUTO_REFILL'])
+        ->whereDate('created_at', now())
+        ->count();
+
+        //feeding time distrubution (hour of day)
+        $timeDistribution = FeedingLog::whereIn('trigger_type', ['SCHEDULED', 'AUTO_REFILL'])
+        ->selectRaw('HOUR(created_at) as hour, COUNT(*) as count')
+        ->groupBy('hour')
+        ->orderBy('hour')
+        ->get();
+
+        //feed level over last 24h
+        $levelHistory = SensorReading::where('created_at', '>=', now()->subHours(24))
+        ->orderBy('created_at')
+        ->get(['feed_level', 'created_at']);
+
+        //average feed level
+        $avgLevel = SensorReading::avg('feed_level');
+        return view('admin.dashboard', compact('latestLog', 'feedingLogs', 'lastDispensed', 'feedsPerDay', 'yesterdayCount', 'todayCount', 'timeDistribution', 'levelHistory', 'avgLevel'));
     }
 
     //settings
@@ -64,4 +103,12 @@ class AdminController extends Controller
 
         ]);
     }
+
+    function history(){
+    $feedingLogs = FeedingLog::orderBy('created_at', 'desc')
+        ->when(request('type'), fn($q, $type) => $q->where('trigger_type', $type))
+        ->paginate(15);
+
+    return view('admin.history', compact('feedingLogs'));
+}
 }

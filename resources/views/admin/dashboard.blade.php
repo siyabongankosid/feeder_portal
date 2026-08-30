@@ -14,475 +14,516 @@
             {{-- top 3 boxs --}}
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-6 mb-10">
 
+                <!-- Current Feed Level -->
                 <div
-                    class="flex items-center justify-center h-40 w-full sm:w-full md:w-full lg:w-full rounded-2xl bg-gray-50 dark:bg-zinc-900">
+                    class="flex items-center justify-center h-40 w-full rounded-2xl bg-gray-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
                     <div class="bg-yellow-100 rounded-2xl my-4 mx-4">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                            stroke="currentColor" class="w-15 h-15 text-yellow-300 my-4 mx-4">
-                            <path stroke-linecap="round" stroke-linejoin="round"
-                                d="M6.75 2.994v2.25m10.5-2.25v2.25m-14.252 13.5V7.491a2.25 2.25 0 0 1 2.25-2.25h13.5a2.25 2.25 0 0 1 2.25 2.25v11.251m-18 0a2.25 2.25 0 0 0 2.25 2.25h13.5a2.25 2.25 0 0 0 2.25-2.25m-18 0v-7.5a2.25 2.25 0 0 1 2.25-2.25h13.5a2.25 2.25 0 0 1 2.25 2.25v7.5m-6.75-6h2.25m-9 2.25h4.5m.002-2.25h.005v.006H12v-.006Zm-.001 4.5h.006v.006h-.006v-.005Zm-2.25.001h.005v.006H9.75v-.006Zm-2.25 0h.005v.005h-.006v-.005Zm6.75-2.247h.005v.005h-.005v-.005Zm0 2.247h.006v.006h-.006v-.006Zm2.25-2.248h.006V15H16.5v-.005Z" />
-                        </svg>
 
                     </div>
                     <div class="flex flex-col items-center">
                         <p class="text-2xl text-gray-700 dark:text-white">Current Feed Level</p>
-                        <p class="text-2xl text-gray-700 dark:text-white">75%</p>
+                        <p id="card-level" class="text-2xl text-gray-700 dark:text-white">
+                            {{ number_format($latestLog?->feed_level ?? 0, 1) }}%
+                        </p>
                     </div>
                 </div>
 
+                <!-- Last Dispense Time -->
                 <div
-                    class="flex items-center justify-center h-40 w-full sm:w-full md:w-full lg:w-full rounded-2xl bg-gray-50 dark:bg-zinc-900">
+                    class="flex items-center justify-center h-40 w-full rounded-2xl bg-gray-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
                     <div class="bg-green-100 rounded-2xl my-4 mx-4">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                            stroke="currentColor" class="w-15 h-15 text-green-400 my-4 mx-4">
-                            <path stroke-linecap="round" stroke-linejoin="round"
-                                d="M9 12.75 11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 0 1-1.043 3.296 3.745 3.745 0 0 1-3.296 1.043A3.745 3.745 0 0 1 12 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 0 1-3.296-1.043 3.745 3.745 0 0 1-1.043-3.296A3.745 3.745 0 0 1 3 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 0 1 1.043-3.296 3.746 3.746 0 0 1 3.296-1.043A3.746 3.746 0 0 1 12 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 0 1 3.296 1.043 3.746 3.746 0 0 1 1.043 3.296A3.745 3.745 0 0 1 21 12Z" />
-                        </svg>
 
                     </div>
                     <div class="flex flex-col items-center">
                         <p class="text-2xl text-gray-700 dark:text-white">Last Dispense Time</p>
-                        <p class="text-2xl text-gray-700 dark:text-white">Tue, 2:30 PM</p>
-                    </div>
-                </div>
-
-                <div
-                    class="flex items-center justify-center h-40 w-full sm:w-full md:w-full lg:w-full rounded-2xl bg-gray-50 dark:bg-zinc-900">
-                    <div class="bg-red-100 rounded-2xl my-4 mx-4">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                            stroke="currentColor" class="w-15 h-15 text-red-500 my-4 mx-4">
-                            <path stroke-linecap="round" stroke-linejoin="round"
-                                d="M12 6v12m-3-2.818.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-                        </svg>
-
-                    </div>
-                    <div class="flex flex-col items-center">
-                        <p class="text-2xl text-gray-700 dark:text-white">System Status
+                        <p id="card-last-dispensed" class="text-2xl text-gray-700 dark:text-white">
+                            {{ $lastDispensed ? $lastDispensed->created_at->format('D, g:i A') : 'Never' }}
                         </p>
-                        <p class="text-2xl text-gray-700 dark:text-white">Operational</p>
                     </div>
                 </div>
+
+                <!-- System Status -->
+                <div
+                    class="flex items-center justify-center h-40 w-full rounded-2xl bg-gray-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
+                    <div class="flex flex-col items-center gap-3">
+                        <p class="text-2xl text-gray-700 dark:text-white">System Status</p>
+                        <div class="flex items-center gap-2">
+                            <div id="status-dot" class="w-3 h-3 rounded-full bg-zinc-400"></div>
+                            <span id="status-text" class="text-sm font-medium text-zinc-500 dark:text-zinc-400">
+                                Checking...
+                            </span>
+                        </div>
+                        <p class="text-xs text-zinc-500 dark:text-zinc-400">
+                            Last seen: <span id="last-seen">--</span>
+                        </p>
+                    </div>
+                </div>
+
             </div>
+
+            <script>
+                async function refreshStatus() {
+                    try {
+                        const res = await fetch('/api/status', {
+                            headers: {
+                                'Accept': 'application/json'
+                            }
+                        });
+
+                        if (!res.ok) {
+                            console.error('Status fetch failed:', res.status, await res.text());
+                            document.getElementById('status-text').textContent = '✕ Error ' + res.status;
+                            return;
+                        }
+
+                        const data = await res.json();
+                        console.log('Status data:', data); // check browser console
+
+                        // Status dot and text
+                        const dot = document.getElementById('status-dot');
+                        const text = document.getElementById('status-text');
+                        if (data.online) {
+                            dot.className = 'w-3 h-3 rounded-full bg-emerald-500';
+                            text.className = 'text-sm font-medium text-emerald-600 dark:text-emerald-400';
+                            text.textContent = '✓ System Operational';
+                        } else {
+                            dot.className = 'w-3 h-3 rounded-full bg-red-500';
+                            text.className = 'text-sm font-medium text-red-600 dark:text-red-400';
+                            text.textContent = '✕ Feeder Offline';
+                        }
+
+                        document.getElementById('last-seen').textContent = data.last_seen ?? '--';
+                        document.getElementById('card-last-dispensed').textContent = data.last_dispensed ?? 'Never';
+
+                        if (data.level !== null && data.level !== undefined) {
+                            document.getElementById('card-level').textContent = parseFloat(data.level).toFixed(1) + '%';
+                        }
+
+                    } catch (err) {
+                        console.error('refreshStatus error:', err);
+                        document.getElementById('status-text').textContent = '✕ Connection Error';
+                    }
+                }
+
+                refreshStatus();
+                setInterval(refreshStatus, 30000);
+            </script>
             {{-- two containers --}}
-            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-2 gap-6 mb-10">
-                {{-- line chart container --}}
 
-                <div
-                    class="max-w-sm w-full bg-gray-50 dark:bg-zinc-900 border border-gray-200 dark:border-zinc-700 rounded-2xl shadow p-4 md:p-6">
-
-                    <div class="flex justify-between mb-4 md:mb-6">
-                        <div class="grid gap-4 grid-cols-2">
-                            <div>
-                                <h5 class="inline-flex items-center text-gray-600 dark:text-gray-400">Clicks
-                                    <svg data-popover-target="clicks-info" data-popover-placement="bottom"
-                                        class="w-4 h-4 text-gray-500 hover:text-gray-800 dark:hover:text-white cursor-pointer ms-1"
-                                        xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                                        <path stroke="currentColor" stroke-width="2"
-                                            d="M12 17h.01M12 13a2 2 0 1 0-2-2m2 2a2 2 0 0 1 2-2m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-                                    </svg>
-
-                                    <div data-popover id="clicks-info"
-                                        class="absolute z-10 invisible opacity-0 transition-opacity bg-white dark:bg-zinc-800 border border-gray-200 dark:border-zinc-700 rounded-lg shadow p-3 w-72">
-                                        <h3 class="font-semibold text-gray-900 dark:text-white mb-2">Activity growth
-                                        </h3>
-                                        <p class="text-sm text-gray-600 dark:text-gray-400">Chart should show a growing
-                                            trend.</p>
-                                    </div>
-                                </h5>
-
-                                <p class="text-gray-900 dark:text-white text-2xl font-semibold">42.3k</p>
-                            </div>
-
-                            <div>
-                                <h5 class="inline-flex items-center text-gray-600 dark:text-gray-400">CPC</h5>
-                                <p class="text-gray-900 dark:text-white text-2xl font-semibold">$5.40</p>
-                            </div>
-                        </div>
-
-                        <div>
-                            <button data-dropdown-toggle="lastDaysdropdown"
-                                class="inline-flex items-center text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-zinc-800 border border-gray-200 dark:border-zinc-700 hover:bg-gray-200 dark:hover:bg-zinc-700 rounded-lg text-sm px-3 py-2">
-                                Last week
-                                <svg class="w-4 h-4 ms-1.5" xmlns="http://www.w3.org/2000/svg" fill="none"
-                                    viewBox="0 0 24 24">
-                                    <path stroke="currentColor" stroke-width="2" d="m19 9-7 7-7-7" />
-                                </svg>
-                            </button>
-
-                            <div id="lastDaysdropdown"
-                                class="hidden z-10 bg-white dark:bg-zinc-800 border border-gray-200 dark:border-zinc-700 rounded-lg shadow w-44">
-                                <ul class="p-2 text-sm text-gray-700 dark:text-gray-300">
-                                    <li><a href="#"
-                                            class="block p-2 hover:bg-gray-100 dark:hover:bg-zinc-700 rounded">Today</a>
-                                    </li>
-                                    <li><a href="#"
-                                            class="block p-2 hover:bg-gray-100 dark:hover:bg-zinc-700 rounded">Last 7
-                                            days</a></li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Chart -->
-                    <div id="line-chart"></div>
-
-                    <div class="border-t border-gray-200 dark:border-zinc-700 mt-4 pt-4">
-                        <button
-                            class="inline-flex items-center text-white bg-blue-600 hover:bg-blue-700 rounded-lg text-sm px-3 py-2">
-                            View full report
-                        </button>
-                    </div>
+            <div class="w-full bg-gray-50 dark:bg-zinc-700 rounded-full h-4 mb-4">
+                <div class="h-4 rounded-full transition-all
+                @if ($latestLog->feed_level <= 10) bg-red-500
+                @elseif($latestLog->feed_level <= 40) bg-amber-500
+                @else bg-emerald-500 @endif"
+                    style="width: {{ $latestLog->feed_level }}%">
                 </div>
-                <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
-                <script>
-                    // Get the CSS variable --color-brand and convert it to hex for ApexCharts
-                    const getBrandColor = () => {
-                        // Get the computed style of the document's root element
-                        const computedStyle = getComputedStyle(document.documentElement);
-
-                        // Get the value of the --color-brand CSS variable
-                        return computedStyle.getPropertyValue('--color-fg-brand').trim() || "#1447E6";
-                    };
-
-                    const getBrandSecondaryColor = () => {
-                        const computedStyle = getComputedStyle(document.documentElement);
-                        return computedStyle.getPropertyValue('--color-fg-brand-subtle').trim() || "#1447E6";
-                    };
-
-                    const brandColor = getBrandColor();
-                    const brandSecondaryColor = getBrandSecondaryColor();
-
-                    const options = {
-                        chart: {
-                            height: "100%",
-                            maxWidth: "100%",
-                            type: "line",
-                            fontFamily: "Inter, sans-serif",
-                            dropShadow: {
-                                enabled: false,
-                            },
-                            toolbar: {
-                                show: false,
-                            },
-                        },
-                        tooltip: {
-                            enabled: true,
-                            x: {
-                                show: false,
-                            },
-                        },
-                        dataLabels: {
-                            enabled: false,
-                        },
-                        stroke: {
-                            width: 6,
-                        },
-                        grid: {
-                            show: true,
-                            strokeDashArray: 4,
-                            padding: {
-                                left: 2,
-                                right: 2,
-                                top: -26
-                            },
-                        },
-                        series: [{
-                                name: "Clicks",
-                                data: [6500, 6418, 6456, 6526, 6356, 6456],
-                                color: brandColor,
-                            },
-                            {
-                                name: "CPC",
-                                data: [6456, 6356, 6526, 6332, 6418, 6500],
-                                color: brandSecondaryColor,
-                            },
-                        ],
-                        legend: {
-                            show: false
-                        },
-                        stroke: {
-                            curve: 'smooth'
-                        },
-                        xaxis: {
-                            categories: ['01 Feb', '02 Feb', '03 Feb', '04 Feb', '05 Feb', '06 Feb', '07 Feb'],
-                            labels: {
-                                show: true,
-                                style: {
-                                    fontFamily: "Inter, sans-serif",
-                                    cssClass: 'text-xs font-normal fill-body'
-                                }
-                            },
-                            axisBorder: {
-                                show: false,
-                            },
-                            axisTicks: {
-                                show: false,
-                            },
-                        },
-                        yaxis: {
-                            show: false,
-                        },
-                    }
-
-                    if (document.getElementById("line-chart") && typeof ApexCharts !== 'undefined') {
-                        const chart = new ApexCharts(document.getElementById("line-chart"), options);
-                        chart.render();
-                    }
-                </script>
-
-                {{-- calendar container --}}
-
-                <div
-    class="max-w-sm w-full bg-gray-50 dark:bg-zinc-900 border border-gray-200 dark:border-zinc-700 rounded-2xl shadow p-4 md:p-6">
-
-    <!-- Top section -->
-    <div class="flex justify-between pb-4 mb-4 border-b border-gray-200 dark:border-zinc-700">
-
-        <div class="flex items-center">
-
-            <!-- Icon -->
-            <div
-                class="w-12 h-12 bg-gray-100 dark:bg-zinc-800 border border-gray-200 dark:border-zinc-700 flex items-center justify-center rounded-full me-3">
-
-                <svg class="w-7 h-7 text-gray-600 dark:text-gray-300" xmlns="http://www.w3.org/2000/svg"
-                    fill="none" viewBox="0 0 24 24">
-                    <path stroke="currentColor" stroke-width="2"
-                        d="M4.5 17H4a1 1 0 0 1-1-1 3 3 0 0 1 3-3h1m0-3.05A2.5 2.5 0 1 1 9 5.5M19.5 17h.5a1 1 0 0 0 1-1 3 3 0 0 0-3-3h-1m0-3.05a2.5 2.5 0 1 0-2-4.45m.5 13.5h-7a1 1 0 0 1-1-1 3 3 0 0 1 3-3h3a3 3 0 0 1 3 3 1 1 0 0 1-1 1Z" />
-                </svg>
             </div>
 
-            <div>
-                <h5 class="text-2xl font-semibold text-gray-900 dark:text-white">3.4k</h5>
-                <p class="text-sm text-gray-500 dark:text-gray-400">Leads generated per week</p>
+            <div class="flex justify-between text-xs text-zinc-500 dark:text-zinc-400">
+                <span>Mode: <span
+                        class="font-medium text-zinc-700 dark:text-zinc-300">{{ $latestLog->trigger_type }}</span></span>
+                <span>Last updated: {{ $latestLog->created_at->diffForHumans() }}</span>
             </div>
 
-        </div>
+            {{-- ── Analytics Section ───────────────────────────────────────── --}}
 
-        <!-- Percentage -->
-        <div>
-            <span
-                class="inline-flex items-center bg-green-100 dark:bg-green-900/30 border border-green-200 dark:border-green-800 text-green-700 dark:text-green-400 text-xs font-medium px-2 py-1 rounded">
-                <svg class="w-4 h-4 me-1" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                    <path stroke="currentColor" stroke-width="2" d="M12 6v13m0-13 4 4m-4-4-4 4" />
-                </svg>
-                42.5%
-            </span>
-        </div>
 
-    </div>
+            {{-- Quick stats row --}}
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8 pt-5">
 
-    <!-- Stats -->
-    <div class="grid grid-cols-2">
-        <dl class="flex items-center">
-            <dt class="text-sm text-gray-500 dark:text-gray-400 me-1">Money spent:</dt>
-            <dd class="text-sm font-semibold text-gray-900 dark:text-white">$3,232</dd>
-        </dl>
+                <div class="p-4 bg-gray-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl">
+                    <p class="text-xs text-zinc-500 dark:text-zinc-400 mb-1">Today's Feeds</p>
+                    <p class="text-3xl font-bold text-zinc-900 dark:text-white">{{ $todayCount }}</p>
+                </div>
 
-        <dl class="flex items-center justify-end">
-            <dt class="text-sm text-gray-500 dark:text-gray-400 me-1">Conversion:</dt>
-            <dd class="text-sm font-semibold text-gray-900 dark:text-white">1.2%</dd>
-        </dl>
-    </div>
+                <div class="p-4 bg-gray-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl">
+                    <p class="text-xs text-zinc-500 dark:text-zinc-400 mb-1">Yesterday's Feeds</p>
+                    <p class="text-3xl font-bold text-zinc-900 dark:text-white">{{ $yesterdayCount }}</p>
+                </div>
 
-    <!-- Chart -->
-    <div id="column-chart"></div>
+                <div class="p-4 bg-gray-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl">
+                    <p class="text-xs text-zinc-500 dark:text-zinc-400 mb-1">Avg Feed Level</p>
+                    <p class="text-3xl font-bold text-zinc-900 dark:text-white">{{ number_format($avgLevel, 1) }}%
+                    </p>
+                </div>
 
-    <!-- Footer -->
-    <div class="border-t border-gray-200 dark:border-zinc-700 mt-4 pt-4 md:pt-6 flex justify-between items-center">
+                <div class="p-4 bg-gray-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl">
+                    <p class="text-xs text-zinc-500 dark:text-zinc-400 mb-1">Total Feeds (7d)</p>
+                    <p class="text-3xl font-bold text-zinc-900 dark:text-white">{{ $feedsPerDay->sum('count') }}</p>
+                </div>
 
-        <!-- Dropdown -->
-        <button id="dropdownLastDaysButton" data-dropdown-toggle="LastDaysdropdown"
-            class="text-sm text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white flex items-center"
-            type="button">
-            Last 7 days
-            <svg class="w-4 h-4 ms-1.5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                <path stroke="currentColor" stroke-width="2" d="m19 9-7 7-7-7" />
-            </svg>
-        </button>
+            </div>
 
-        <!-- Link -->
-        <a href="#"
-            class="inline-flex items-center text-blue-600 hover:text-blue-700 text-sm font-medium">
-            Leads Report
-            <svg class="w-4 h-4 ms-1.5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                <path stroke="currentColor" stroke-width="2" d="M19 12H5m14 0-4 4m4-4-4-4" />
-            </svg>
-        </a>
+            {{-- Charts row --}}
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
 
-    </div>
+                {{-- Weekly trend --}}
+                <div class="p-6 bg-gray-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl">
+                    <h3 class="text-base font-semibold text-zinc-900 dark:text-white mb-4">Weekly Feeding Trend</h3>
+                    <canvas id="weeklyChart" height="200"></canvas>
+                </div>
 
-</div>
-                <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
-                <script>
-                    // Get the CSS variable --color-brand and convert it to hex for ApexCharts
-                    const getBrandColor = () => {
-                        // Get the computed style of the document's root element
-                        const computedStyle = getComputedStyle(document.documentElement);
+                {{-- Time distribution --}}
+                <div class="p-6 bg-gray-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl">
+                    <h3 class="text-base font-semibold text-zinc-900 dark:text-white mb-4">Feeding Time Distribution
+                    </h3>
+                    <canvas id="timeChart" height="200"></canvas>
+                </div>
 
-                        // Get the value of the --color-brand CSS variable
-                        return computedStyle.getPropertyValue('--color-fg-brand').trim() || "#1447E6";
-                    };
+            </div>
 
-                    const getBrandSecondaryColor = () => {
-                        const computedStyle = getComputedStyle(document.documentElement);
-                        return computedStyle.getPropertyValue('--color-fg-brand-subtle').trim() || "#1447E6";
-                    };
+            {{-- Feed level tracker --}}
+            <div class="p-6 bg-gray-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl mb-8">
+                <h3 class="text-base font-semibold text-zinc-900 dark:text-white mb-4">Feed Level — Last 24 Hours
+                </h3>
+                <canvas id="levelChart" height="120"></canvas>
+            </div>
 
-                    const brandColor = getBrandColor();
-                    const brandSecondaryColor = getBrandSecondaryColor();
+            {{-- Load Chart.js --}}
+            <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-                    const options = {
-                        colors: [brandColor, brandSecondaryColor],
-                        series: [{
-                                name: "Organic",
-                                color: brandColor,
-                                data: [{
-                                        x: "Mon",
-                                        y: 231
-                                    },
-                                    {
-                                        x: "Tue",
-                                        y: 122
-                                    },
-                                    {
-                                        x: "Wed",
-                                        y: 63
-                                    },
-                                    {
-                                        x: "Thu",
-                                        y: 421
-                                    },
-                                    {
-                                        x: "Fri",
-                                        y: 122
-                                    },
-                                    {
-                                        x: "Sat",
-                                        y: 323
-                                    },
-                                    {
-                                        x: "Sun",
-                                        y: 111
-                                    },
-                                ],
-                            },
-                            {
-                                name: "Social media",
-                                color: brandSecondaryColor,
-                                data: [{
-                                        x: "Mon",
-                                        y: 232
-                                    },
-                                    {
-                                        x: "Tue",
-                                        y: 113
-                                    },
-                                    {
-                                        x: "Wed",
-                                        y: 341
-                                    },
-                                    {
-                                        x: "Thu",
-                                        y: 224
-                                    },
-                                    {
-                                        x: "Fri",
-                                        y: 522
-                                    },
-                                    {
-                                        x: "Sat",
-                                        y: 411
-                                    },
-                                    {
-                                        x: "Sun",
-                                        y: 243
-                                    },
-                                ],
-                            },
-                        ],
-                        chart: {
-                            type: "bar",
-                            height: "320px",
-                            fontFamily: "Inter, sans-serif",
-                            toolbar: {
-                                show: false,
-                            },
+            <script>
+                // ── Weekly Trend ──────────────────────────────────────────────
+                const weeklyData = @json($feedsPerDay);
+
+                // Build last 7 days labels
+                const weekLabels = [];
+                const weekCounts = [];
+                for (let i = 6; i >= 0; i--) {
+                    const d = new Date();
+                    d.setDate(d.getDate() - i);
+                    const dateStr = d.toISOString().split('T')[0];
+                    weekLabels.push(d.toLocaleDateString('en-US', {
+                        weekday: 'short',
+                        month: 'short',
+                        day: 'numeric'
+                    }));
+                    const found = weeklyData.find(r => r.date === dateStr);
+                    weekCounts.push(found ? found.count : 0);
+                }
+
+                new Chart(document.getElementById('weeklyChart'), {
+                    type: 'bar',
+                    data: {
+                        labels: weekLabels,
+                        datasets: [{
+                            label: 'Feedings',
+                            data: weekCounts,
+                            backgroundColor: 'rgba(59, 130, 246, 0.6)',
+                            borderColor: 'rgba(59, 130, 246, 1)',
+                            borderWidth: 1,
+                            borderRadius: 6,
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                display: false
+                            }
                         },
-                        plotOptions: {
-                            bar: {
-                                horizontal: false,
-                                columnWidth: "70%",
-                                borderRadiusApplication: "end",
-                                borderRadius: 8,
-                            },
-                        },
-                        tooltip: {
-                            shared: true,
-                            intersect: false,
-                            style: {
-                                fontFamily: "Inter, sans-serif",
-                            },
-                        },
-                        states: {
-                            hover: {
-                                filter: {
-                                    type: "darken",
-                                    value: 1,
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: {
+                                    stepSize: 1
                                 },
-                            },
-                        },
-                        stroke: {
-                            show: true,
-                            width: 0,
-                            colors: ["transparent"],
-                        },
-                        grid: {
-                            show: false,
-                            strokeDashArray: 4,
-                            padding: {
-                                left: 2,
-                                right: 2,
-                                top: -14
-                            },
-                        },
-                        dataLabels: {
-                            enabled: false,
-                        },
-                        legend: {
-                            show: false,
-                        },
-                        xaxis: {
-                            floating: false,
-                            labels: {
-                                show: true,
-                                style: {
-                                    fontFamily: "Inter, sans-serif",
-                                    cssClass: 'text-xs font-normal fill-body'
+                                grid: {
+                                    color: 'rgba(150,150,150,0.1)'
                                 }
                             },
-                            axisBorder: {
-                                show: false,
-                            },
-                            axisTicks: {
-                                show: false,
-                            },
-                        },
-                        yaxis: {
-                            show: false,
-                        },
-                        fill: {
-                            opacity: 1,
-                        },
+                            x: {
+                                grid: {
+                                    display: false
+                                }
+                            }
+                        }
                     }
+                });
 
-                    if (document.getElementById("column-chart") && typeof ApexCharts !== 'undefined') {
-                        const chart = new ApexCharts(document.getElementById("column-chart"), options);
-                        chart.render();
+                // ── Time Distribution ─────────────────────────────────────────
+                const timeData = @json($timeDistribution);
+
+                // Build 24 hour labels
+                const timeLabels = Array.from({
+                    length: 24
+                }, (_, i) => {
+                    const suffix = i < 12 ? 'AM' : 'PM';
+                    const hour = i % 12 === 0 ? 12 : i % 12;
+                    return `${hour}${suffix}`;
+                });
+                const timeCounts = Array(24).fill(0);
+                timeData.forEach(r => {
+                    timeCounts[r.hour] = r.count;
+                });
+
+                new Chart(document.getElementById('timeChart'), {
+                    type: 'bar',
+                    data: {
+                        labels: timeLabels,
+                        datasets: [{
+                            label: 'Feedings',
+                            data: timeCounts,
+                            backgroundColor: 'rgba(16, 185, 129, 0.6)',
+                            borderColor: 'rgba(16, 185, 129, 1)',
+                            borderWidth: 1,
+                            borderRadius: 4,
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                display: false
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: {
+                                    stepSize: 1
+                                },
+                                grid: {
+                                    color: 'rgba(150,150,150,0.1)'
+                                }
+                            },
+                            x: {
+                                grid: {
+                                    display: false
+                                }
+                            }
+                        }
                     }
-                </script>
+                });
+
+                // ── Feed Level Tracker ────────────────────────────────────────
+                const levelData = @json($levelHistory);
+
+                const levelLabels = levelData.map(r => {
+                    const d = new Date(r.created_at);
+                    return d.toLocaleTimeString('en-US', {
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    });
+                });
+                const levelValues = levelData.map(r => r.feed_level);
+
+                new Chart(document.getElementById('levelChart'), {
+                    type: 'line',
+                    data: {
+                        labels: levelLabels,
+                        datasets: [{
+                            label: 'Feed Level %',
+                            data: levelValues,
+                            borderColor: 'rgba(245, 158, 11, 1)',
+                            backgroundColor: 'rgba(245, 158, 11, 0.1)',
+                            borderWidth: 2,
+                            pointRadius: 2,
+                            fill: true,
+                            tension: 0.4,
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                display: false
+                            }
+                        },
+                        scales: {
+                            y: {
+                                min: 0,
+                                max: 100,
+                                ticks: {
+                                    callback: val => val + '%'
+                                },
+                                grid: {
+                                    color: 'rgba(150,150,150,0.1)'
+                                }
+                            },
+                            x: {
+                                grid: {
+                                    display: false
+                                },
+                                ticks: {
+                                    maxTicksLimit: 12
+                                }
+                            }
+                        }
+                    }
+                });
+            </script>
+
+            {{-- ── Predictions Section ─────────────────────────────────── --}}
+            <h2 class="text-xl font-bold text-zinc-900 dark:text-white mb-6 mt-10">Predictions & Insights</h2>
+
+            {{-- Insight cards --}}
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+
+                <div class="p-5 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl">
+                    <p class="text-xs text-zinc-500 dark:text-zinc-400 mb-1">Peak Eating Time</p>
+                    <p id="pred-peak-hour" class="text-2xl font-bold text-zinc-900 dark:text-white">--</p>
+                    <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1">Most activity detected at this hour</p>
+                </div>
+
+                <div class="p-5 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl">
+                    <p class="text-xs text-zinc-500 dark:text-zinc-400 mb-1">Avg Hours Between Feeds</p>
+                    <p id="pred-avg-hours" class="text-2xl font-bold text-zinc-900 dark:text-white">--</p>
+                    <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1">Based on last 7 days</p>
+                </div>
+
+                <div class="p-5 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl">
+                    <p class="text-xs text-zinc-500 dark:text-zinc-400 mb-1">Next Dispense In</p>
+                    <p id="pred-next-dispense" class="text-2xl font-bold text-zinc-900 dark:text-white">--</p>
+                    <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1">Estimated from usage pattern</p>
+                </div>
 
             </div>
+
+            {{-- Eating vs Inactive chart --}}
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+
+                <div class="p-6 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl">
+                    <h3 class="text-base font-semibold text-zinc-900 dark:text-white mb-1">Eating Activity by Hour</h3>
+                    <p class="text-xs text-zinc-500 dark:text-zinc-400 mb-4">
+                        Detected when food level drops — shows when chickens are actively eating
+                    </p>
+                    <canvas id="eatingChart" height="200"></canvas>
+                </div>
+
+                <div class="p-6 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl">
+                    <h3 class="text-base font-semibold text-zinc-900 dark:text-white mb-1">Inactive Hours</h3>
+                    <p class="text-xs text-zinc-500 dark:text-zinc-400 mb-4">
+                        Hours where food level stayed flat — chickens likely not present
+                    </p>
+                    <canvas id="inactiveChart" height="200"></canvas>
+                </div>
+
+            </div>
+
+            <script>
+                // ── Load predictions from API ─────────────────────────────────
+                async function loadPredictions() {
+                    try {
+                        const res = await fetch('/api/analytics/predictions', {
+                            headers: {
+                                'Accept': 'application/json'
+                            }
+                        });
+                        const data = await res.json();
+
+                        // Update insight cards
+                        document.getElementById('pred-peak-hour').textContent =
+                            data.peak_eating_hour_label ?? '--';
+
+                        document.getElementById('pred-avg-hours').textContent =
+                            data.avg_hours_between_dispenses ?
+                            data.avg_hours_between_dispenses + ' hrs' :
+                            'Not enough data';
+
+                        document.getElementById('pred-next-dispense').textContent =
+                            data.hours_until_next_dispense !== null ?
+                            data.hours_until_next_dispense + ' hrs' :
+                            'Not enough data';
+
+                        // ── Eating activity chart ──
+                        const hourLabels = Array.from({
+                            length: 24
+                        }, (_, i) => {
+                            const suffix = i < 12 ? 'AM' : 'PM';
+                            const h = i % 12 === 0 ? 12 : i % 12;
+                            return `${h}${suffix}`;
+                        });
+
+                        new Chart(document.getElementById('eatingChart'), {
+                            type: 'bar',
+                            data: {
+                                labels: hourLabels,
+                                datasets: [{
+                                    label: 'Eating Activity',
+                                    data: data.eating_hours,
+                                    backgroundColor: 'rgba(16, 185, 129, 0.6)',
+                                    borderColor: 'rgba(16, 185, 129, 1)',
+                                    borderWidth: 1,
+                                    borderRadius: 4,
+                                }]
+                            },
+                            options: {
+                                responsive: true,
+                                plugins: {
+                                    legend: {
+                                        display: false
+                                    }
+                                },
+                                scales: {
+                                    y: {
+                                        beginAtZero: true,
+                                        ticks: {
+                                            stepSize: 1
+                                        },
+                                        grid: {
+                                            color: 'rgba(150,150,150,0.1)'
+                                        }
+                                    },
+                                    x: {
+                                        grid: {
+                                            display: false
+                                        }
+                                    }
+                                }
+                            }
+                        });
+
+                        // ── Inactive hours chart ──
+                        new Chart(document.getElementById('inactiveChart'), {
+                            type: 'bar',
+                            data: {
+                                labels: hourLabels,
+                                datasets: [{
+                                    label: 'Inactive Hours',
+                                    data: data.inactive_hours,
+                                    backgroundColor: 'rgba(239, 68, 68, 0.4)',
+                                    borderColor: 'rgba(239, 68, 68, 0.8)',
+                                    borderWidth: 1,
+                                    borderRadius: 4,
+                                }]
+                            },
+                            options: {
+                                responsive: true,
+                                plugins: {
+                                    legend: {
+                                        display: false
+                                    }
+                                },
+                                scales: {
+                                    y: {
+                                        beginAtZero: true,
+                                        ticks: {
+                                            stepSize: 1
+                                        },
+                                        grid: {
+                                            color: 'rgba(150,150,150,0.1)'
+                                        }
+                                    },
+                                    x: {
+                                        grid: {
+                                            display: false
+                                        }
+                                    }
+                                }
+                            }
+                        });
+
+                    } catch (err) {
+                        console.error('Predictions error:', err);
+                    }
+                }
+
+                loadPredictions();
+            </script>
+
         </div>
+    </div>
     </div>
 
 </body>
